@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020"><meta name="description" content="Ingyenes AnyCast segédprogram videóküldéshez és képernyőtükrözéshez.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"><title>Cast-any · AnyCast Mirror</title>
+</head>
+<body>
+<header class="top"><a class="brand" href="#"><span class="logo">C</span><span>CAST-ANY<small>ANYCAST MIRROR · FREE</small></span></a><span class="free">INGYENES</span></header>
+<main>
+<section class="hero"><div class="eyebrow">VEZETÉK NÉLKÜLI MÉDIAKÜLDÉS</div><h1>A képernyőd.<br><em>A nagyképernyőn.</em></h1><p>Egyszerű segédprogram AnyCast vevőkhöz. Nincs előfizetés, nincs reklám.</p></section>
+<section class="status panel"><div><div class="muted">VEVŐ ÁLLAPOTA</div><h2 id="state">Nincs csatlakoztatva</h2><p id="stateHint">A böngészőből történő automatikus DLNA-keresést az Android korlátozhatja.</p></div><span class="dot" id="dot"></span></section>
+<nav class="tabs"><button class="tab active" data-tab="home">Kezdőlap</button><button class="tab" data-tab="video">Videók</button><button class="tab" data-tab="device">Eszközök</button><button class="tab" data-tab="help">Súgó</button></nav>
+<section id="home" class="view active">
+<div class="grid">
+<article class="panel action"><div class="icon">▣</div><h3>Teljes képernyő tükrözése</h3><p>A Miracast tükrözést az Android rendszerben kell elindítani.</p><button class="primary" id="mirror">Képernyőtükrözés beállítása ↗</button></article>
+<article class="panel action"><div class="icon">▶</div><h3>Videó a TV-re</h3><p>Küldj videót DLNA-n keresztül, ha a vevő támogatja.</p><button class="secondary" data-go="video">Videó kiválasztása</button></article>
+</div>
+<div class="panel note"><strong>Fontos különbség</strong><p>A képernyőtükrözés nem folytatódik lezárt kijelzővel. Ehhez a DLNA-módban a TV-vevőnek kell önállóan letöltenie és lejátszania a videót. A kompatibilitás az AnyCast firmware-től és a videó forrásától függ.</p></div>
+</section>
+<section id="video" class="view">
+<div class="panel"><div class="eyebrow">MÉDIALEJÁTSZÓ</div><h2>Videó kiválasztása</h2><p class="muted">A helyi fájlt itt előnézetben lejátszhatod. A teljes DLNA-küldéshez az Android APK vagy egy DLNA-kompatibilis lejátszó szükséges.</p>
+<label class="filebutton">Videófájl kiválasztása<input id="file" type="file" accept="video/*"></label>
+<div class="divider">VAGY</div><label for="url">Közvetlen videó-URL</label><div class="urlrow"><input id="url" type="url" placeholder="https://pelda.hu/video.mp4"><button class="primary" id="openUrl">Megnyitás</button></div>
+<video id="player" controls playsinline hidden></video><p id="videoInfo" class="muted"></p></div>
+</section>
+<section id="device" class="view">
+<div class="panel"><div class="eyebrow">ANYCAST BEÁLLÍTÁSA</div><h2>Kapcsolódás</h2><ol class="steps"><li>Válaszd ki a TV-n az AnyCast HDMI bemenetét.</li><li>Android Wi-Fi beállításokban csatlakozz az <b>Anycast-62F3</b> hálózathoz.</li><li>Az AnyCast beállítóoldala: <b>http://192.168.64.10</b>.</li><li>Képernyőtükrözéshez válaszd az Android gyorsbeállításokban a Cast / Vezeték nélküli kijelző lehetőséget.</li></ol>
+<label for="ip">AnyCast IP-cím (haladó)</label><div class="urlrow"><input id="ip" value="192.168.64.10" inputmode="decimal"><button id="checkIp" class="secondary">Beállítóoldal</button></div><p class="muted" id="ipResult">Az IP elérése külön ellenőrzendő. A weboldal nem jelez hamis csatlakozást.</p>
+<div class="note"><strong>Wi-Fi megjegyzés</strong><p>Ha az AnyCast saját Wi-Fi hálózatára csatlakozol, a tablet internetkapcsolata megszűnhet, kivéve, ha a vevő routerhez is csatlakozik.</p></div></div>
+</section>
+<section id="help" class="view">
+<div class="panel"><h2>Gyakori kérdések</h2><details open><summary>Miért nem találja a böngésző az AnyCastot?</summary><p>A Chrome weboldalaknak nem enged szabad SSDP/UPnP hálózati keresést. Az automatikus keresést a natív Android alkalmazás valósítja meg.</p></details><details><summary>Lezárhatom a tabletet videózás közben?</summary><p>Csak akkor, ha a videó önállóan az AnyCast eszközön fut. A Miracast képernyőtükrözéshez a tabletnek aktív képernyővel kell maradnia.</p></details><details><summary>Minden AnyCast támogatja a DLNA-t?</summary><p>Nem. A különböző AnyCast modellek és firmware-verziók eltérő protokollokat támogatnak. A saját eszközön tesztelni kell.</p></details><details><summary>Fizetős?</summary><p>Nem. Ez a projekt nem tartalmaz előfizetést vagy fizetési funkciót.</p></details></div>
+</section>
+</main><footer>CAST-ANY <span>Ingyenes közösségi projekt · 2026</span></footer><script src="app.js"></script>
+</body></html>
